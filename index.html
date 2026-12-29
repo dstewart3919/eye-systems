@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Eye Systems</title>
+<style>body{margin:0;background:#0a0a12;color:#eee;font-family:system-ui;overflow:hidden}canvas{display:block}#ui{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);padding:8px 12px;border-radius:8px}button{background:#1a1a2a;color:#fff;border:1px solid #345;padding:6px 12px;border-radius:4px;cursor:pointer}</style></head>
+<body><div id="ui"><button id="regen">Regenerate</button></div><canvas id="c"></canvas>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+function resize(){c.width=innerWidth;c.height=innerHeight;draw()}window.onresize=resize;
+function draw(){
+  ctx.fillStyle='#0a0a12';ctx.fillRect(0,0,c.width,c.height);
+  const cx=c.width/2,cy=c.height/2,r=Math.min(c.width,c.height)*0.25;
+  // sclera
+  ctx.fillStyle='#f0f0f0';
+  ctx.beginPath();ctx.ellipse(cx,cy,r*1.2,r*0.7,0,0,Math.PI*2);ctx.fill();
+  // iris
+  const hue=Math.random()*360;
+  const ig=ctx.createRadialGradient(cx,cy,r*0.1,cx,cy,r*0.5);
+  ig.addColorStop(0,`hsl(${hue},70%,40%)`);
+  ig.addColorStop(1,`hsl(${hue},60%,25%)`);
+  ctx.fillStyle=ig;
+  ctx.beginPath();ctx.arc(cx,cy,r*0.5,0,Math.PI*2);ctx.fill();
+  // pupil
+  ctx.fillStyle='#0a0a0a';
+  ctx.beginPath();ctx.arc(cx,cy,r*0.2,0,Math.PI*2);ctx.fill();
+  // highlight
+  ctx.fillStyle='rgba(255,255,255,0.7)';
+  ctx.beginPath();ctx.arc(cx-r*0.15,cy-r*0.15,r*0.08,0,Math.PI*2);ctx.fill();
+}
+document.getElementById('regen').onclick=draw;c.onclick=draw;resize();
+</script></body></html>
